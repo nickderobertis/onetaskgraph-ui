@@ -8,6 +8,7 @@
     "packages/*"
   ],
   "devDependencies": {
+    "@actions/expressions": "0.3.62",
     "@biomejs/biome": "^2.6.6",
     "@onebudgetspec/cli": "0.1.6",
     "@onebudgetspec/sdk": "0.1.6",
