@@ -64,9 +64,11 @@ gate-body: check supply-chain
 
 # The supply-chain checks the CI `lint` job runs once, platform-independent: dependency
 # licenses and advisories, and (Rust) the minimum supported Rust version.
-# The CI `lint` job runs it, so the placeholder fails until it is filled.
+# The CI `lint` job runs it. GHSA-fc4x-77cm-c82f (promzard <=4.0.0) has no patched release, and
+# promzard is reached only through the npm that semantic-release depends on, for `npm init`,
+# which nothing here runs. Drop the ignore once a fixed promzard ships.
 supply-chain:
-    bun audit
+    bun audit --ignore=GHSA-fc4x-77cm-c82f
 
 # What each CI test job runs on its platform: the tests, builds, e2e journeys and
 # per-project budgets of the projects this change can reach. Formatting, linting and the
